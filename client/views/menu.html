@@ -1,0 +1,98 @@
+<div class="alert-shell" ng-if="$root.alert">
+  <div class="alert alert-{{$root.alert.type}} shadow-sm mb-0">{{$root.alert.message}}</div>
+</div>
+
+<section class="section-pad">
+  <div class="container-fluid px-lg-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+      <div>
+        <h1 class="h2 mb-1">Order Food Online</h1>
+        <p class="text-muted mb-0">Ahmedabad and Gujarat city restaurants with menus, offers, ratings, and delivery details.</p>
+      </div>
+      <div class="btn-group flex-wrap mt-3 mt-lg-0" role="group">
+        <button class="btn btn-outline-secondary"
+                ng-class="{'active': selectedCity === city}"
+                ng-repeat="city in cities"
+                ng-click="selectCity(city)">
+          {{city}}
+        </button>
+      </div>
+    </div>
+
+    <div class="row">
+      <aside class="col-lg-4 col-xl-3 mb-4">
+        <div class="restaurant-list">
+          <button class="restaurant-list-item"
+                  ng-class="{'active': selectedRestaurant._id === restaurant._id}"
+                  ng-repeat="restaurant in restaurants"
+                  ng-click="selectRestaurant(restaurant)">
+            <img ng-src="{{restaurant.imageUrl}}" alt="{{restaurant.name}}">
+            <span>
+              <strong>{{restaurant.name}}</strong>
+              <small>{{restaurant.area}}, {{restaurant.city}}</small>
+              <small>{{restaurant.rating}} ★ · {{restaurant.deliveryTime}}</small>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="col-lg-8 col-xl-9" ng-if="selectedRestaurant">
+        <div class="restaurant-hero mb-4" ng-style="{'background-image': 'linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.2)), url(' + selectedRestaurant.imageUrl + ')'}">
+          <div>
+            <h2>{{selectedRestaurant.name}}</h2>
+            <p>{{selectedRestaurant.description}}</p>
+            <div class="restaurant-meta">
+              <span>{{selectedRestaurant.rating}} ★</span>
+              <span>{{selectedRestaurant.deliveryTime}}</span>
+              <span>{{selectedRestaurant.costForTwo | currency:'₹':0}} for two</span>
+              <span>{{selectedRestaurant.cuisine}}</span>
+              <span>{{selectedRestaurant.area}}, {{selectedRestaurant.city}}</span>
+            </div>
+            <div class="restaurant-offer">{{selectedRestaurant.offer}}</div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+          <h3 class="h4 mb-3 mb-md-0">Recommended Menu</h3>
+          <div class="btn-group flex-wrap" role="group">
+            <button class="btn btn-outline-secondary"
+                    ng-class="{'active': selectedCategory === category}"
+                    ng-repeat="category in categories"
+                    ng-click="filterByCategory(category)">
+              {{category}}
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 col-xl-4 mb-4" ng-repeat="item in menuItems">
+            <div class="card menu-card">
+              <img ng-src="{{item.imageUrl}}" alt="{{item.name}}">
+              <div class="card-body d-flex flex-column">
+                <div class="small text-muted mb-1">{{item.category}}</div>
+                <div class="d-flex justify-content-between">
+                  <h2 class="h5 pr-2">{{item.name}}</h2>
+                  <span class="price text-nowrap">{{item.price | currency:'₹':0}}</span>
+                </div>
+                <p class="text-muted small flex-grow-1">{{item.description}}</p>
+                <button class="btn btn-rh btn-block" ng-disabled="!item.isAvailable" ng-click="addToCart(item)">
+                  {{item.isAvailable ? 'Add to Cart' : 'Unavailable'}}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-panel text-center" ng-if="!menuItems.length">
+          <p class="mb-0">No dishes found in this category.</p>
+        </div>
+      </div>
+
+      <div class="col-lg-8 col-xl-9" ng-if="!selectedRestaurant">
+        <div class="form-panel text-center">
+          <p class="mb-0">No restaurants available for this city yet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

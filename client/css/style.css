@@ -1,0 +1,269 @@
+body {
+  background: #f6f7fb;
+  color: #242424;
+}
+
+.bg-rh {
+  background: #111827;
+}
+
+.alert-shell {
+  left: 50%;
+  max-width: 520px;
+  position: fixed;
+  top: 72px;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  z-index: 1100;
+}
+
+.hero {
+  background-image: linear-gradient(90deg, rgba(17, 24, 39, 0.88), rgba(17, 24, 39, 0.4)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1600&q=80');
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  min-height: 460px;
+  padding: 120px 0;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+}
+
+.section-pad {
+  padding: 48px 0;
+}
+
+.menu-card {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.1);
+  height: 100%;
+  overflow: hidden;
+}
+
+.menu-card img {
+  height: 190px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.price {
+  color: #e85d04;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.btn-rh {
+  background: #e85d04;
+  border-color: #e85d04;
+  color: #fff;
+}
+
+.btn-rh:hover,
+.btn-rh:focus {
+  background: #c94d00;
+  border-color: #c94d00;
+  color: #fff;
+}
+
+.city-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.city-pill {
+  background: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.06);
+  color: #3f4858;
+  font-weight: 600;
+  padding: 10px 16px;
+}
+
+.restaurant-card {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(17, 24, 39, 0.12);
+  height: 100%;
+  overflow: hidden;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+
+.restaurant-card:hover {
+  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.18);
+  transform: translateY(-3px);
+}
+
+.restaurant-card img {
+  height: 190px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.rating-badge {
+  align-items: center;
+  background: #147a3f;
+  border-radius: 4px;
+  color: #fff;
+  display: inline-flex;
+  font-size: .8rem;
+  font-weight: 700;
+  height: 24px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.offer-line {
+  border-top: 1px solid #edf0f5;
+  color: #e85d04;
+  font-size: .86rem;
+  font-weight: 700;
+  padding-top: 10px;
+}
+
+.restaurant-list {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+  padding: 8px;
+  position: sticky;
+  top: 88px;
+}
+
+.restaurant-list-item {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: #242424;
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  text-align: left;
+  width: 100%;
+}
+
+.restaurant-list-item:hover,
+.restaurant-list-item.active {
+  background: #fff3ea;
+}
+
+.restaurant-list-item img {
+  border-radius: 6px;
+  flex: 0 0 72px;
+  height: 72px;
+  object-fit: cover;
+  width: 72px;
+}
+
+.restaurant-list-item small {
+  color: #687386;
+  display: block;
+  line-height: 1.35;
+}
+
+.restaurant-hero {
+  align-items: flex-end;
+  background-position: center;
+  background-size: cover;
+  border-radius: 8px;
+  color: #fff;
+  display: flex;
+  min-height: 300px;
+  overflow: hidden;
+  padding: 32px;
+}
+
+.restaurant-hero h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+
+.restaurant-hero p {
+  max-width: 680px;
+}
+
+.restaurant-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.restaurant-meta span,
+.restaurant-offer {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 700;
+  padding: 7px 12px;
+}
+
+.restaurant-offer {
+  background: #fff;
+  color: #e85d04;
+  display: inline-flex;
+}
+
+.status-pending {
+  background: #ffc107;
+  color: #332500;
+}
+
+.status-preparing {
+  background: #17a2b8;
+  color: #fff;
+}
+
+.status-delivered {
+  background: #28a745;
+  color: #fff;
+}
+
+.form-panel,
+.admin-panel {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(37, 48, 44, 0.1);
+  padding: 24px;
+}
+
+.checkout-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.payment-option {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  padding: 12px 12px 12px 38px;
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    min-height: 380px;
+    padding: 88px 0;
+  }
+
+  .hero h1 {
+    font-size: 2.35rem;
+  }
+}

@@ -1,0 +1,33 @@
+<div class="alert-shell" ng-if="$root.alert">
+  <div class="alert alert-{{$root.alert.type}} shadow-sm mb-0">{{$root.alert.message}}</div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <h1 class="h2 mb-4">My Orders</h1>
+
+    <div class="form-panel mb-3" ng-repeat="order in orders">
+      <div class="d-flex flex-wrap justify-content-between">
+        <div>
+          <strong>Order #{{order._id.slice(-6).toUpperCase()}}</strong>
+          <div class="small text-muted">{{order.createdAt | date:'medium'}}</div>
+        </div>
+        <span class="badge align-self-start" ng-class="statusClass(order.status)">{{order.status}}</span>
+      </div>
+      <hr>
+      <div ng-repeat="item in order.items">
+        {{item.menuItemId.name}} x {{item.quantity}}
+      </div>
+      <div class="small text-muted mt-3" ng-if="order.deliveryAddress">
+        Deliver to: {{order.deliveryAddress.addressLine}}, {{order.deliveryAddress.city}} - {{order.deliveryAddress.pincode}}
+      </div>
+      <div class="small text-muted" ng-if="order.paymentMethod">Payment: {{order.paymentMethod}}</div>
+      <div class="font-weight-bold mt-3">Total: {{order.totalPrice | currency:'₹':0}}</div>
+    </div>
+
+    <div class="form-panel text-center" ng-if="!orders.length">
+      <p class="mb-3">No orders yet.</p>
+      <a href="#!/menu" class="btn btn-rh">Order Now</a>
+    </div>
+  </div>
+</section>

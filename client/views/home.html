@@ -1,0 +1,60 @@
+<div class="alert-shell" ng-if="$root.alert">
+  <div class="alert alert-{{$root.alert.type}} shadow-sm mb-0">{{$root.alert.message}}</div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="col-lg-7 px-0">
+      <h1>RestaurantHub</h1>
+      <p class="lead mb-4">Order from Ahmedabad favorites and Gujarat city kitchens with live-style menus, offers, ratings, and cart checkout.</p>
+      <a href="#!/menu" class="btn btn-rh btn-lg">Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="city-strip mb-4">
+      <span class="city-pill" ng-repeat="city in cities">{{city}}</span>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h3 mb-0">Restaurants Near You</h2>
+      <a href="#!/menu" class="btn btn-outline-secondary btn-sm">View All</a>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-lg-4 mb-4" ng-repeat="restaurant in restaurants">
+        <a class="restaurant-card card text-decoration-none text-dark" href="#!/menu">
+          <img ng-src="{{restaurant.imageUrl}}" alt="{{restaurant.name}}">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <h3 class="h5 mb-1">{{restaurant.name}}</h3>
+              <span class="rating-badge">{{restaurant.rating}} ★</span>
+            </div>
+            <p class="small text-muted mb-1">{{restaurant.cuisine}}</p>
+            <p class="small mb-2">{{restaurant.area}}, {{restaurant.city}} · {{restaurant.deliveryTime}}</p>
+            <div class="offer-line">{{restaurant.offer}}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-4">
+      <h2 class="h3 mb-0">Popular Dishes</h2>
+      <a href="#!/menu" class="btn btn-outline-secondary btn-sm">Order Now</a>
+    </div>
+    <div class="row">
+      <div class="col-md-6 col-lg-4 mb-4" ng-repeat="item in featuredItems">
+        <div class="card menu-card">
+          <img ng-src="{{item.imageUrl}}" alt="{{item.name}}">
+          <div class="card-body">
+            <div class="small text-muted mb-1">{{item.restaurantName}}</div>
+            <h3 class="h5">{{item.name}}</h3>
+            <p class="small text-muted">{{item.description}}</p>
+            <div class="price">{{item.price | currency:'₹':0}}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+<div class="alert-shell" ng-if="$root.alert">
+  <div class="alert alert-{{$root.alert.type}} shadow-sm mb-0">{{$root.alert.message}}</div>
+</div>
+
+<section class="section-pad">
+  <div class="container">
+    <h1 class="h2 mb-4">Cart</h1>
+
+    <div class="form-panel" ng-if="cart.length">
+      <div class="row">
+        <div class="col-lg-7 mb-4 mb-lg-0">
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th>Subtotal</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="item in cart">
+                  <td>
+                    <strong>{{item.name}}</strong>
+                    <div class="small text-muted">{{item.restaurantName}}</div>
+                  </td>
+                  <td>{{item.price | currency:'₹':0}}</td>
+                  <td>
+                    <div class="btn-group btn-group-sm">
+                      <button class="btn btn-outline-secondary" ng-click="decrease(item)">-</button>
+                      <button class="btn btn-light" disabled>{{item.quantity}}</button>
+                      <button class="btn btn-outline-secondary" ng-click="increase(item)">+</button>
+                    </div>
+                  </td>
+                  <td>{{item.price * item.quantity | currency:'₹':0}}</td>
+                  <td><button class="btn btn-sm btn-outline-danger" ng-click="remove(item)">Remove</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 class="h4 mb-0">Total: {{getTotal() | currency:'₹':0}}</h2>
+        </div>
+
+        <div class="col-lg-5">
+          <form name="checkoutForm" ng-submit="placeOrder(checkoutForm)" novalidate class="checkout-box">
+            <h2 class="h4 mb-3">Delivery Details</h2>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" class="form-control" ng-model="checkout.deliveryAddress.fullName" required>
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" class="form-control" ng-model="checkout.deliveryAddress.phone" required>
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <textarea class="form-control" rows="3" ng-model="checkout.deliveryAddress.addressLine" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-7">
+                <label>City</label>
+                <select class="form-control" ng-model="checkout.deliveryAddress.city" required>
+                  <option>Ahmedabad</option>
+                  <option>Surat</option>
+                  <option>Vadodara</option>
+                  <option>Rajkot</option>
+                  <option>Gandhinagar</option>
+                </select>
+              </div>
+              <div class="form-group col-md-5">
+                <label>Pincode</label>
+                <input type="text" class="form-control" ng-model="checkout.deliveryAddress.pincode" required>
+              </div>
+            </div>
+
+            <h2 class="h4 mb-3 mt-2">Payment Method</h2>
+            <div class="custom-control custom-radio payment-option" ng-repeat="method in paymentMethods">
+              <input type="radio"
+                     class="custom-control-input"
+                     id="pay{{$index}}"
+                     name="paymentMethod"
+                     ng-model="checkout.paymentMethod"
+                     ng-value="method"
+                     required>
+              <label class="custom-control-label" for="pay{{$index}}">{{method}}</label>
+            </div>
+
+            <button class="btn btn-rh btn-block mt-4" ng-disabled="checkoutForm.$invalid">Place Order</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel text-center" ng-if="!cart.length">
+      <p class="mb-3">Your cart is empty.</p>
+      <a href="#!/menu" class="btn btn-rh">Browse Menu</a>
+    </div>
+  </div>
+</section>
